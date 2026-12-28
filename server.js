@@ -1,8 +1,10 @@
 const http=require('http'),fs=require('fs'),crypto=require('crypto');
+const arcadeRooms=require('./arcade-rooms');
 const rooms=new Map(), names='Alex Bella Chris Dana Eddie Fiona George Hana Ivan Jade Kenny Lola Max Nina Oscar Penny Quinn Rosa Sam Tina Uma Victor Wendy Xavier Zoe'.split(' ');
 const traits=names.map((n,i)=>[i%2===0,i%3===0,i%5<2,i%4<2,i%7<3]);
 const pick=()=>Math.floor(Math.random()*25);
 http.createServer(async(req,res)=>{try{
+if(req.url==='/arcade/rooms')return await arcadeRooms(req,res);
 if(req.url==='/'){res.setHeader('Content-Type','text/html');return res.end(fs.readFileSync('index.html'))}
 if(req.url==='/health'){return res.end('ok')}
 if(req.url!='/api'||req.method!=='POST'){res.statusCode=404;return res.end()}
